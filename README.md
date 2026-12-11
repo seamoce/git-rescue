@@ -2,6 +2,8 @@
 
 Practice Git recovery in an offline game. Every command acts on a simulated repository. The game does not run Git, open local repositories, or send data to an AI service.
 
+![Git Rescue’s Merge Conflict Triage mission: the commit graph, highlighted conflict diff, terminal output, and a hint](docs/images/git-rescue.png)
+
 ## Play on macOS
 
 From the workspace root, run:
