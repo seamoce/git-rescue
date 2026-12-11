@@ -1,0 +1,4 @@
+[package]
+name = "git-game-core"
+edition.workspace = true
+version.workspace = true

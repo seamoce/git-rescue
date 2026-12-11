@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b1c1a">
+  <title>Git Rescue</title>
+  <link rel="icon" href="./rescue.svg" type="image/svg+xml">
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #1b1c1a; color: #b7b9ae; }
+    #loader { position: fixed; inset: 0; display: grid; place-content: center; padding: 2rem; font: 14px/1.5 system-ui, sans-serif; text-align: center; pointer-events: none; }
+    #loader strong { justify-self: center; margin-bottom: .75rem; padding: .35rem .65rem; border-inline-start: 2px solid #e9bb91; background: #222420; color: #e9bb91; font: 600 13px/1.5 ui-monospace, monospace; text-transform: uppercase; }
+    #loader[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <div id="loader" role="status"><strong>Git Rescue</strong><span id="status">Loading the game…</span></div>
+  <noscript>This game needs JavaScript to load WebAssembly.</noscript>
+  <script type="module">
+    const loader = document.getElementById('loader');
+    const status = document.getElementById('status');
+    const observer = new MutationObserver(() => {
+      if (document.querySelector('canvas')) {
+        loader.hidden = true;
+        observer.disconnect();
+      }
+    });
+    observer.observe(document.body, { childList: true });
+    try {
+      const { default: init, launch_web } = await import('./pkg/git_rescue_ui.js');
+      await init();
+      launch_web(new URLSearchParams(location.search).get('renderer') === 'webgl2');
+    } catch (error) {
+      status.textContent = 'Could not start Git Rescue. Run scripts/build-web.sh and serve the web directory over HTTP.';
+      console.error(error);
+    }
+  </script>
+</body>
+</html>

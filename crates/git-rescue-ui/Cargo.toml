@@ -1,0 +1,27 @@
+[package]
+name = "git-rescue-ui"
+edition.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "git-rescue"
+path = "src/main.rs"
+
+[dependencies]
+git-game-core = { path = "../git-game-core" }
+gpui = { package = "gpui-pre", version = "=0.3.14", default-features = false }
+unicode-segmentation = "1"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+gpui_platform = { package = "gpui-pre-platform", version = "=0.3.14" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Compile Metal shaders at launch. The optional Xcode Metal component is not needed.
+gpui_apple = { package = "gpui-pre-apple", version = "=0.3.14", features = ["runtime_shaders"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+gpui_web = { package = "gpui-pre-web", version = "=0.3.14", default-features = false }
+wasm-bindgen = "0.2"
